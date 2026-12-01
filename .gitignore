@@ -1,0 +1,8 @@
+﻿reference_parameter_golf/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.tar.gz
+.venv/
+

@@ -1,0 +1,6 @@
+{
+  "total_bytes": 1500000,
+  "train_bytes": 1350000,
+  "val_bytes": 150000,
+  "source": "reference_parameter_golf (openai/parameter-golf mirror) 文档与训练日志"
+}
