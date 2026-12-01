@@ -1,0 +1,2 @@
+# Keep every delivered file byte-identical on checkout (no CRLF rewriting).
+* -text
