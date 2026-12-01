@@ -1,0 +1,7 @@
+# 本地代理实验（CPU，无需 GPU / 无需联网）
+numpy>=2.0
+
+# 正式 8xH100 跑（需要 CUDA 环境）
+# torch>=2.4
+# sentencepiece>=0.2.0
+# brotli>=1.1.0

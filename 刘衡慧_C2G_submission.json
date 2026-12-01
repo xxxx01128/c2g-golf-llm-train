@@ -1,0 +1,88 @@
+{
+  "author": "刘衡慧 (KiKitty)",
+  "github_id": "lhh-kitty",
+  "name": "SP8192 + MuonEq-R + 3-Layer Depth Recurrence + Parallel Residuals + QK-Gain 5.25 + Legal Score-First TTT (on PR #1394 stack)",
+  "date": "2026-12-01",
+  "track": "10min_16mb",
+  "status": "方案完成 + 本地代理验证完成，8xH100 正式跑未执行（无 GPU 预算）",
+  "val_bpb": null,
+  "val_bpb_status": "pending_8xH100",
+  "target_val_bpb": {
+    "level2": 1.18,
+    "level3": 1.12
+  },
+  "reference_numbers": {
+    "official_naive_baseline": 1.2244,
+    "official_sota_2026_04_09": 1.081,
+    "my_proxy_baseline_val_bpb": 3.6623,
+    "my_proxy_best_val_bpb": 1.9808,
+    "my_proxy_best_config": "E06 全组合 −深度递归（BPE-768 + Muon + 并行残差），3 seed 1.9808 ± 0.0257",
+    "my_proxy_full_combo_val_bpb": 1.995,
+    "proxy_scale_note": "11.8万参数 / 1.5MB 语料 / 400 步 / CPU numpy，绝对 BPB 与官方不可比，仅用于验证组件方向",
+    "my_proxy_artifact_bpb": 2.03298
+  },
+  "seeds": [
+    42,
+    314,
+    999
+  ],
+  "proxy_seeds": [
+    0,
+    1,
+    2
+  ],
+  "hardware": {
+    "planned": "8xH100 80GB SXM",
+    "actually_used": "本地 CPU（numpy 微型验证台）"
+  },
+  "technique_summary": "SP8192 tokenizer + MuonEq-R (row-normalized Muon, NS5) + depth recurrence on last 3 layers (unlock at 35% of steps) + parallel residuals from layer 7 + learnable QK-Gain 5.25 + LeakyReLU(0.5)^2 MLP 4x + partial RoPE 16/64 + EMA 0.9965 + WD 0.095 + SDClip GPTQ-lite (int6 matrices k=12.85, int8 embeddings k=20) + LZMA/Brotli packing + legal score-first TTT",
+  "compliance": {
+    "train_under_600s": null,
+    "artifact_under_16mb": null,
+    "eval_under_600s": null,
+    "no_network_at_eval": true,
+    "no_slot": true,
+    "no_ngram_cache": true,
+    "score_first_ttt": true,
+    "three_seeds": null,
+    "note": "以上 null 项必须在 8xH100 上实际跑后才可填 true，本提交不预先声明"
+  },
+  "attribution": {
+    "train_scaffold": "openai/parameter-golf train_gpt.py (I/O, distributed, BPB eval, artifact format)",
+    "model_skeleton": "karpathy/nanoGPT (decoder-only, tied embedding, softcap)",
+    "sp8192_and_sdclip": "@clarkkev (PR #1394)",
+    "depth_recurrence": "@dexhunter (PR #1331 / #1437)",
+    "parallel_residuals": "@Robby955 (PR #1412), @msisovic (PR #1204)",
+    "muon_eq_r": "Keller Jordan (Muon, 2024) + @clarkkev (PR #1217 row-normalized)",
+    "qk_gain": "@dexhunter (PR #1413)",
+    "legal_ttt": "@abaybektursun (PR #549), @dexhunter (PR #1413)",
+    "hyperparameters": "@X-Abhishek-X (PR #1445)",
+    "own_contribution": "gptq-lite 一次性列修正量化 + 纯 numpy 微型验证台 + 完整消融/复盘文档"
+  },
+  "artifacts": {
+    "code": "刘衡慧_C2G_train_gpt.py",
+    "logs": "刘衡慧_C2G_logs/ (24 条真实代理规模日志)",
+    "proxy_results": "code/results.json, code/summary.json, code/gradcheck_report.json",
+    "docs": [
+      "01_刘衡慧_C2G_方案草案.md",
+      "02_刘衡慧_C2G_方案设计.md",
+      "03_刘衡慧_C2G_ablation.md",
+      "04_刘衡慧_C2G_leaderboard.md",
+      "05_刘衡慧_C2G_AI日志.md",
+      "06_刘衡慧_C2G_拿来说明.md",
+      "07_刘衡慧_C2G_复盘.md",
+      "08_刘衡慧_C2G_组合优化RFC.md",
+      "09_刘衡慧_C2G_本地验证报告.md"
+    ],
+    "artifact_demo": {
+      "path": "artifact/刘衡慧_C2G_artifact.bin",
+      "bytes": 227758,
+      "limit_bytes": 16000000,
+      "sha256": "efd59d7fc9ec00aaffa1f513cf593907849c596273aa19dfb2f434905e6abd56",
+      "val_bpb_post_int6": 2.03298,
+      "independent_verify": "code/verify_artifact.py → 2.03299 (PASS)",
+      "note": "代理规模 artifact，证明量化/打包/体积断言/复现链路可用；正式 8xH100 权重待跑"
+    }
+  },
+  "submission_tar": "刘衡慧_C2G_submission.tar.gz（含 8 份文档 + 正式脚本 + 24 条日志 + code + figures + artifact）"
+}
